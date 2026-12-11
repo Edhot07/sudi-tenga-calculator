@@ -1,16 +1,11 @@
-import React, { useMemo } from 'react';
-import {
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { CustomInput } from '@/components/CustomInput';
-import { DOMAIN_INFO } from '@/constants/domain';
-import { BorderRadius, ColorTheme, Spacing } from '@/constants/theme';
-import { useAppTheme } from '@/context/ThemeContext';
-import { CalculationInput } from '@/types/calculator';
+import { CustomInput } from "@/components/CustomInput";
+import { DOMAIN_INFO } from "@/constants/domain";
+import { BorderRadius, ColorTheme, Spacing } from "@/constants/theme";
+import { useAppTheme } from "@/context/ThemeContext";
+import { CalculationInput } from "@/types/calculator";
+import { Ionicons } from "@expo/vector-icons";
+import { useMemo } from "react";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 interface InputCardProps {
   inputs: CalculationInput;
@@ -37,7 +32,11 @@ export function InputCard({
       {/* Title & Subtitle */}
       <View style={styles.header}>
         <View style={styles.titleRow}>
-          <Ionicons name="document-text-outline" size={20} color={theme.primary} />
+          <Ionicons
+            name="document-text-outline"
+            size={20}
+            color={theme.primary}
+          />
           <Text style={styles.title}>Loan Details</Text>
         </View>
         <Text style={styles.subtitle}>Enter the lending details below</Text>
@@ -45,12 +44,12 @@ export function InputCard({
 
       {/* Field 1: Principal Amount */}
       <CustomInput
-        label="Principal Amount"
+        label="Amount"
         sublabel="Tenga (Lent/Borrowed)"
         prefix="₹"
         placeholder="e.g. 1000"
         value={inputs.principal}
-        onChangeText={(text) => onChangeInput('principal', text)}
+        onChangeText={(text) => onChangeInput("principal", text)}
         keyboardType="numeric"
         error={fieldErrors.principal}
       />
@@ -58,12 +57,12 @@ export function InputCard({
       {/* Field 2: Rate per Month (%) / Hoi tenga dor */}
       <View>
         <CustomInput
-          label="Rate per Month (%) / Hoi tenga dor"
-          sublabel="Flat Monthly Rate"
+          label="Rate(%)"
+          sublabel="Hoi tenga dore?"
           suffix="%"
           placeholder="e.g. 10"
           value={inputs.percentage}
-          onChangeText={(text) => onChangeInput('percentage', text)}
+          onChangeText={(text) => onChangeInput("percentage", text)}
           keyboardType="numeric"
           error={fieldErrors.percentage}
         />
@@ -77,8 +76,11 @@ export function InputCard({
               return (
                 <TouchableOpacity
                   key={rate}
-                  style={[styles.presetChip, isSelected && styles.presetChipActive]}
-                  onPress={() => onChangeInput('percentage', rate.toString())}
+                  style={[
+                    styles.presetChip,
+                    isSelected && styles.presetChipActive,
+                  ]}
+                  onPress={() => onChangeInput("percentage", rate.toString())}
                   activeOpacity={0.7}
                 >
                   <Text
@@ -100,13 +102,17 @@ export function InputCard({
       <View style={styles.monthsSection}>
         <CustomInput
           label="Duration (Months)"
-          sublabel="Loan Period"
+          sublabel="hoi mach?"
           suffixIcon={
-            <Ionicons name="calendar-outline" size={18} color={theme.textSecondary} />
+            <Ionicons
+              name="calendar-outline"
+              size={18}
+              color={theme.textSecondary}
+            />
           }
           placeholder="e.g. 6"
           value={inputs.months}
-          onChangeText={(text) => onChangeInput('months', text)}
+          onChangeText={(text) => onChangeInput("months", text)}
           keyboardType="numeric"
           error={fieldErrors.months}
         />
@@ -120,8 +126,11 @@ export function InputCard({
               return (
                 <TouchableOpacity
                   key={m}
-                  style={[styles.presetChip, isSelected && styles.presetChipActive]}
-                  onPress={() => onChangeInput('months', m.toString())}
+                  style={[
+                    styles.presetChip,
+                    isSelected && styles.presetChipActive,
+                  ]}
+                  onPress={() => onChangeInput("months", m.toString())}
                   activeOpacity={0.7}
                 >
                   <Text
@@ -130,7 +139,7 @@ export function InputCard({
                       isSelected && styles.presetChipTextActive,
                     ]}
                   >
-                    {m} {m === 1 ? 'mo' : 'mos'}
+                    {m} {m === 1 ? "mo" : "mos"}
                   </Text>
                 </TouchableOpacity>
               );
@@ -147,7 +156,12 @@ export function InputCard({
         accessibilityRole="button"
         accessibilityLabel="Calculate Total"
       >
-        <Ionicons name="calculator-outline" size={20} color="#FFFFFF" style={styles.calcIcon} />
+        <Ionicons
+          name="calculator-outline"
+          size={20}
+          color="#FFFFFF"
+          style={styles.calcIcon}
+        />
         <Text style={styles.calculateButtonText}>Calculate Total</Text>
       </TouchableOpacity>
     </View>
@@ -164,7 +178,7 @@ const getStyles = (theme: ColorTheme, isDark: boolean) =>
       marginBottom: Spacing.xl,
       borderWidth: 1,
       borderColor: theme.border,
-      shadowColor: '#000000',
+      shadowColor: "#000000",
       shadowOffset: { width: 0, height: 4 },
       shadowOpacity: isDark ? 0.25 : 0.06,
       shadowRadius: 12,
@@ -174,13 +188,13 @@ const getStyles = (theme: ColorTheme, isDark: boolean) =>
       marginBottom: Spacing.lg,
     },
     titleRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       gap: Spacing.sm,
     },
     title: {
       fontSize: 18,
-      fontWeight: '800',
+      fontWeight: "800",
       color: theme.text,
       letterSpacing: -0.2,
     },
@@ -193,21 +207,21 @@ const getStyles = (theme: ColorTheme, isDark: boolean) =>
       marginBottom: Spacing.md,
     },
     chipRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
       marginTop: -Spacing.sm,
       marginBottom: Spacing.md,
-      flexWrap: 'wrap',
+      flexWrap: "wrap",
       gap: 6,
     },
     chipLabel: {
       fontSize: 11,
       color: theme.textMuted,
-      fontWeight: '600',
+      fontWeight: "600",
     },
     chipGroup: {
-      flexDirection: 'row',
+      flexDirection: "row",
       gap: 6,
     },
     presetChip: {
@@ -224,17 +238,17 @@ const getStyles = (theme: ColorTheme, isDark: boolean) =>
     },
     presetChipText: {
       fontSize: 12,
-      fontWeight: '600',
+      fontWeight: "600",
       color: theme.textSecondary,
     },
     presetChipTextActive: {
-      color: isDark ? '#60A5FA' : theme.primary,
-      fontWeight: '700',
+      color: isDark ? "#60A5FA" : theme.primary,
+      fontWeight: "700",
     },
     calculateButton: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
       backgroundColor: theme.primary,
       paddingVertical: 14,
       borderRadius: BorderRadius.lg,
@@ -250,8 +264,8 @@ const getStyles = (theme: ColorTheme, isDark: boolean) =>
     },
     calculateButtonText: {
       fontSize: 16,
-      fontWeight: '700',
-      color: '#FFFFFF',
+      fontWeight: "700",
+      color: "#FFFFFF",
       letterSpacing: 0.3,
     },
   });
